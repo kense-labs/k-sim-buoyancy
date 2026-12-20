@@ -2,7 +2,7 @@
   "scope": "纯 K 阿基米德浮力与排开体积计算器，按物体底部高度与液面高计算浸没高度与排开流体体积，拒绝负尺寸与非正密度。",
   "domain": "底面高度、物体高、液面高度与流体密度共 24 组浮力验证。",
   "mutant": [
-    "    let sub_h = core::clamp_submerged(req.water_y - req.bottom_y, req.height);",
+    "    let sub_h = sim_buoyancy_core::clamp_submerged(req.water_y - req.bottom_y, req.height);",
     "    let sub_h = req.height;"
   ]
 }
