@@ -18,14 +18,14 @@ struct BuoyancyResult {
     buoyant_force: i64  = 0,
 }
 
-fn buoyancy_diagnostic(rc: i64) -> const u8[:] {
+inline fn buoyancy_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_body_geometry"; }
     if rc == 2 { return "invalid_fluid_density"; }
     return "unknown_error";
 }
 
-fn displaced_volume(req: BuoyancySpec&) -> BuoyancyResult {
+inline fn displaced_volume(req: BuoyancySpec&) -> BuoyancyResult {
     if req.height <= 0 || req.base_area <= 0 {
         return BuoyancyResult { ok: false, rc: 1, .. };
     }
